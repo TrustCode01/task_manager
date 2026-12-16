@@ -1,12 +1,12 @@
 import { useState } from "react";
-const TaskInput = ({ handleTasks }) => {
+const TaskInput = ({ onHandleTasks, completed }) => {
   const [title, setTitle] = useState("");
   const [detail, setDetail] = useState("");
   function handleSubmit(e) {
     e.preventDefault();
     if (!detail) return;
-    const newTask = { id: Date.now(), title, detail, completed: false };
-    handleTasks(newTask);
+    const newTask = { id: Date.now(), title, detail, completed: completed };
+    onHandleTasks(newTask);
     setDetail("");
     setTitle("");
   }
@@ -24,7 +24,7 @@ const TaskInput = ({ handleTasks }) => {
             placeholder="Enter task title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="border border-gray-200 rounded-lg"
+            className="border border-gray-200 p-1 rounded-lg"
           />
         </label>
         <label htmlFor="detail" className="flex flex-col">
@@ -37,14 +37,14 @@ const TaskInput = ({ handleTasks }) => {
             placeholder="Enter Task detail"
             value={detail}
             onChange={(e) => setDetail(e.target.value)}
-            className="border border-gray-200 rounded-lg"
+            className="border p-1 border-gray-200 rounded-lg"
           ></textarea>
         </label>
       </fieldset>
       <button
         type="submit"
         onClick={handleSubmit}
-        className="bg-blue-600 rounded-2xl text-white px-2 py-1 mt-2 cursor-pointer hover:bg-blue-700"
+        className="bg-blue-600 rounded-2xl text-white px-3 py-1 mt-2 cursor-pointer hover:bg-blue-700"
       >
         Submit
       </button>
